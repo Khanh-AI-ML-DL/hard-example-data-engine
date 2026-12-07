@@ -1,0 +1,7 @@
+{
+  "map": "Town03", "time": "22:30", "sun_altitude": -10,
+  "rain": 0.7, "fog": 0.3,
+  "objects": {"motor": 6, "rider": 6, "car": 10},
+  "description": "Người đi xe máy ban đêm khi trời mưa, một phần bị xe tải che khuất.",
+  "formats": ["yolo", "coco"], "num_images": 500, "seed": 42
+}

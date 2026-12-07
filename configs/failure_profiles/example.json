@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "source_experiment": "E0",
+  "weak_slices": [
+    {"timeofday": "night", "weather": "rainy", "class": "motor", "issue": "occluded", "ap": 0.0}
+  ]
+}

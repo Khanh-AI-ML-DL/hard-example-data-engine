@@ -1,0 +1,15 @@
+seed: 42
+raw:
+  images: data/raw/images     # symlink -> DATA_ROOT/100k
+  labels: data/raw/labels     # symlink -> DATA_ROOT/label
+output: data/processed/bdd_subset
+# Ảnh train lấy từ train gốc; val và test lấy tách rời từ val gốc
+# (test gốc của BDD100K không có nhãn công khai).
+subset:
+  train: 10000
+  val: 1000
+  test: 1000
+# Lấy luân phiên theo nhóm (timeofday, weather) để các lát hiếm (đêm, mưa, tuyết, sương)
+# có mặt nhiều hơn tỉ lệ tự nhiên. Ghi rõ điều này trong báo cáo.
+stratify_by: [timeofday, weather]
+link_images: true             # true: symlink (tiết kiệm ổ); false: copy (để zip đẩy lên Colab)

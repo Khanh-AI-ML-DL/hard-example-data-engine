@@ -1,0 +1,9 @@
+# Thứ tự = id lớp trong YOLO. Khóa là tên category gốc của BDD100K.
+names:
+  - car
+  - truck
+  - bus
+  - person
+  - rider
+  - motor
+  - bike
