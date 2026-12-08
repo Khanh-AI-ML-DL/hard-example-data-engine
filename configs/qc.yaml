@@ -1,0 +1,19 @@
+# Ngưỡng QC tự động. Mức độ: error làm QC thất bại (exit 1), warning chỉ cảnh báo.
+labels:
+  image_size: [1280, 720]
+  min_box_px: 6            # cạnh hộp nhỏ hơn số này (pixel) bị cảnh báo
+  max_aspect: 12           # tỉ lệ rộng/cao (hoặc ngược lại) vượt mức này bị cảnh báo
+  dup_iou: 0.9             # hai hộp cùng lớp có IoU >= mức này coi là trùng
+  max_boxes_per_image: 120
+  severity: {}             # ghi đè mức độ, vd {DUPLICATE: error, TOO_SMALL: error} cho synthetic
+dataset:
+  check_images: true       # mở từng ảnh kiểm tra hỏng + kích thước
+  expected_image_size: [1280, 720]
+  empty_label_warn_rate: 0.15
+  max_examples: 10
+experiments:
+  must_match: [seed, model, epochs, imgsz, batch]   # phải giống nhau giữa E0..E5
+  regression_tol: 0.01     # mAP giảm quá mức này so với thí nghiệm trước thì cảnh báo
+prelabel:
+  iou: 0.5
+  autoaccept_min_f1: 0.95  # mục tiêu độ chính xác nhãn tự chấp nhận so với gold set

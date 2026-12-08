@@ -1,11 +1,22 @@
 id: E0
-description: "Baseline dữ liệu thật"
+description: Baseline dữ liệu thật (không augmentation)
 seed: 42
 model: yolov8s.pt
 epochs: 50
 imgsz: 640
+batch: 16
+hyp:
+  hsv_h: 0.0
+  hsv_s: 0.0
+  hsv_v: 0.0
+  degrees: 0.0
+  translate: 0.0
+  scale: 0.0
+  fliplr: 0.0
+  mosaic: 0.0
+  erasing: 0.0
 data:
   real: data/processed/bdd_subset/data.yaml
-  synthetic: null          # đường dẫn dataset synthetic (E2+)
-  synthetic_ratio: 0.0     # tỉ lệ synthetic trong train
-  replay_buffer: false     # E5
+  synthetic: null
+  synthetic_ratio: 0.0
+  replay_buffer: false

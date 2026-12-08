@@ -20,6 +20,10 @@ Vòng lặp: huấn luyện → đánh giá theo lát cắt → failure profile 
 | GPU cloud (Linux, NVIDIA) | CARLA sinh ảnh synthetic theo lô |
 | Google Colab | Huấn luyện chính E0–E5 |
 
+Hướng dẫn đầy đủ từng giai đoạn: **[docs/GUIDELINE.md](docs/GUIDELINE.md)**.
+
+QC tự động (dữ liệu, thí nghiệm, nhãn tự động): **[docs/QC.md](docs/QC.md)**, chạy `make qc-all`.
+
 ## Cấu trúc repo
 
 ```
@@ -32,6 +36,7 @@ notebooks/    Notebook Colab
 docs/         Sơ đồ, báo cáo
 data/         KHÔNG commit (raw/processed/synthetic); gold/ được commit
 runs/         Kết quả huấn luyện (không commit)
+results/      JSON cắt lát mAP (commit)
 ```
 
 ## Bắt đầu
@@ -43,6 +48,7 @@ make link-data              # data/raw/images, data/raw/labels -> DATA_ROOT
 make check-data             # đếm ảnh/JSON, phân bố ngày-đêm-thời tiết
 make convert                # tập con YOLO + manifest.csv + data.yaml
 make test
+make setup-train && make smoke   # chạy thử E0 nhỏ
 make backend                # http://localhost:8000/health
 ```
 

@@ -14,3 +14,4 @@ jobs:
       - run: pip install -e ".[backend,dev]"
       - run: ruff check .
       - run: pytest
+      - run: python -m pipelines.qc.experiment_qc

@@ -1,0 +1,23 @@
+# Đánh giá theo lát cắt. Failure profile lấy từ split `val`; số cuối cùng báo cáo trên `test`.
+split: val
+imgsz: 640
+batch: 16
+min_images: 30          # lát có ít ảnh hơn sẽ bị bỏ qua (không đủ tin cậy)
+slices:
+  - {timeofday: daytime}
+  - {timeofday: night}
+  - {timeofday: "dawn/dusk"}
+  - {weather: clear}
+  - {weather: overcast}
+  - {weather: rainy}
+  - {weather: snowy}
+  - {weather: foggy}
+  - {scene: "city street"}
+  - {scene: highway}
+  - {scene: residential}
+  - {timeofday: night, weather: rainy}
+  - {timeofday: night, weather: clear}
+failure_profile:
+  gap_threshold: 0.05   # AP thấp hơn tham chiếu từ 0.05 trở lên mới coi là điểm yếu
+  min_instances: 30     # lớp trong lát phải có tối thiểu số hộp này
+  top_k: 10

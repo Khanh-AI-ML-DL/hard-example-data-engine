@@ -1,7 +1,11 @@
 {
   "version": 1,
   "source_experiment": "E0",
+  "split": "val",
+  "overall_map50_95": 0.0,
   "weak_slices": [
-    {"timeofday": "night", "weather": "rainy", "class": "motor", "issue": "occluded", "ap": 0.0}
-  ]
+    {"conditions": {"timeofday": "night", "weather": "rainy"}, "class": "motor",
+     "ap": 0.0, "reference_ap": 0.0, "gap": 0.0, "n_images": 0, "n_instances": 0}
+  ],
+  "insufficient_slices": []
 }
